@@ -1,0 +1,18 @@
+{
+  "name": "anan-rabbit-mall-frontend",
+  "private": true,
+  "workspaces": [
+    "apps/*"
+  ],
+  "engines": {
+    "node": ">=24 <25"
+  },
+  "scripts": {
+    "build": "npm run build --workspaces --if-present",
+    "dev": "npm run dev -w @anan/admin",
+    "test": "node --test apps/miniprogram/tests/*.test.cjs"
+  },
+  "devDependencies": {
+    "typescript": "~5.9.3"
+  }
+}

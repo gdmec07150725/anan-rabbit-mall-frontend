@@ -1,0 +1,50 @@
+<view class="page">
+  <view wx:if="{{placed}}" class="placed-panel" role="status">
+    <text class="placed-title">{{order && order.paidAt && order.totalCents ? '付款成功' : '订单已生成'}}</text>
+    <text class="placed-copy">可在订单详情查看发货进度。</text>
+  </view>
+  <view wx:if="{{!signedIn}}" class="state"><text>登录后可查看订单</text><button class="layout-control btn btn-small" bindtap="login">登录</button></view>
+  <view wx:elif="{{loading && !order}}" class="state" role="status">正在加载订单…</view>
+  <view wx:elif="{{error}}" class="state" role="status"><text class="statement">{{error}}</text><button class="layout-control btn-outline btn-small" bindtap="refresh">重试</button></view>
+  <block wx:if="{{order && signedIn}}">
+    <view class="panel order-meta">
+      <view class="row order-status"><text class="section-title">{{order.statusLabel}}</text><text class="small muted">{{order.date}}</text></view>
+      <view class="small muted order-number"><text user-select>订单 {{order.orderNumber}}</text></view>
+    </view>
+    <view class="panel gap">
+      <text class="section-title">商品明细</text>
+      <view class="order-lines">
+        <view class="line-item" wx:for="{{order.items}}" wx:key="skuId">
+          <view class="grow"><view class="strong order-name">{{item.productName}}</view><view class="muted small">{{item.skuName}} × {{item.quantity}}</view></view>
+          <text class="money">¥{{item.lineTotal}}</text>
+        </view>
+      </view>
+      <view class="cost-lines">
+        <view class="row"><text>商品小计</text><text class="money">¥{{order.subtotal}}</text></view>
+        <view class="row"><text>运费</text><text class="money">{{order.shippingCents ? '¥' + order.shipping : '包邮'}}</text></view>
+        <view wx:if="{{order.discountCents}}" class="row"><text>优惠</text><text class="money berry">−¥{{order.discount}}</text></view>
+        <view class="row amount-total"><text class="strong">订单合计</text><text class="money berry">¥{{order.total}}</text></view>
+      </view>
+    </view>
+    <view class="panel gap">
+      <text class="section-title">配送信息</text>
+      <view class="address-block">
+        <view class="address-contact"><text class="strong order-name">{{order.address.name}}</text><text class="muted small">{{order.address.phone}}</text></view>
+        <view class="small muted order-name">{{order.fullAddress}}</view>
+      </view>
+      <view class="tracking">
+        <view wx:if="{{!order.packages.length && order.status !== 'cancelled'}}" class="small muted">暂无快递单号</view>
+        <view class="parcel row" wx:for="{{order.packages}}" wx:key="id">
+          <view class="grow">
+            <view class="parcel-meta"><text class="strong order-name">{{item.carrier}}</text><text wx:if="{{item.date}}" class="small muted">{{item.date}}</text></view>
+            <text class="parcel-number" user-select>{{item.trackingNumber}}</text>
+          </view>
+          <button class="layout-control btn-outline btn-small parcel-copy" bindtap="copyTracking" data-id="{{item.id}}">复制单号</button>
+        </view>
+      </view>
+    </view>
+    <view wx:if="{{placed}}" class="gap">
+      <button class="layout-control btn-outline order-list-link" bindtap="viewOrders">查看我的订单</button>
+    </view>
+  </block>
+</view>

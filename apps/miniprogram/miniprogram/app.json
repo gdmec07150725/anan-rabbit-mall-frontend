@@ -1,0 +1,37 @@
+{
+  "pages": [
+    "pages/home/index",
+    "pages/catalog/index",
+    "pages/cart/index",
+    "pages/profile/index",
+    "pages/product/index",
+    "pages/checkout/index",
+    "pages/login/index",
+    "pages/addresses/index",
+    "pages/address-edit/index",
+    "pages/coupons/index",
+    "pages/orders/index",
+    "pages/order/index"
+  ],
+  "window": {
+    "navigationBarTitleText": "安安家的兔毛",
+    "navigationBarBackgroundColor": "#F8F7F1",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#F8F7F1",
+    "backgroundTextStyle": "dark"
+  },
+  "tabBar": {
+    "color": "#536158",
+    "selectedColor": "#24382F",
+    "backgroundColor": "#F8F7F1",
+    "borderStyle": "white",
+    "list": [
+      { "pagePath": "pages/home/index", "text": "首页", "iconPath": "assets/home.png", "selectedIconPath": "assets/home-active.png" },
+      { "pagePath": "pages/catalog/index", "text": "分类", "iconPath": "assets/catalog.png", "selectedIconPath": "assets/catalog-active.png" },
+      { "pagePath": "pages/cart/index", "text": "购物车", "iconPath": "assets/cart.png", "selectedIconPath": "assets/cart-active.png" },
+      { "pagePath": "pages/profile/index", "text": "我的", "iconPath": "assets/profile.png", "selectedIconPath": "assets/profile-active.png" }
+    ]
+  },
+  "style": "v2",
+  "lazyCodeLoading": "requiredComponents"
+}

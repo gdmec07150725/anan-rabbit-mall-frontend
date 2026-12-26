@@ -1,0 +1,47 @@
+.home { padding-top: 14rpx; }
+.hero {
+  border-radius: 28rpx;
+  overflow: hidden;
+  background: var(--ink);
+  color: var(--paper);
+}
+.hero-carousel { height: 445rpx; }
+.hero-photo { display: block; width: 100%; height: 100%; background: #dfe8cb; }
+.hero-photo.hero-default { height: 445rpx; }
+button.hero-slide.layout-control { --layout-control-width: 100%; display: block; height: 100%; padding: 0; border-radius: 0; }
+.hero-caption {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20rpx;
+  padding: 28rpx 30rpx 32rpx;
+}
+.hero-title {
+  min-width: 0;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+  font-size: 53rpx;
+  line-height: 1.04;
+  font-weight: 730;
+  letter-spacing: -2rpx;
+}
+.hero-action { display: flex; flex-direction: column; align-items: flex-end; gap: 11rpx; margin-left: auto; max-width: 47%; min-width: 0; }
+.hero-shipping { color: #eff4e7; font-size: 22rpx; text-align: right; overflow-wrap: anywhere; }
+.hero-button { min-height: 68rpx; font-size: 25rpx; padding: 10rpx 20rpx; max-width: 100%; text-align: center; overflow-wrap: anywhere; }
+.home-categories { margin: 29rpx -32rpx 27rpx; }
+.category-scroll { width: 100%; white-space: nowrap; }
+.chips { display: inline-flex; padding: 0 32rpx; gap: 12rpx; }
+.chip {
+  display: inline-flex;
+  align-items: center;
+  min-height: 66rpx;
+  border: 1px solid var(--line);
+  border-radius: 99rpx;
+  background: white;
+  padding: 8rpx 22rpx;
+  font-weight: 590;
+  font-size: 25rpx;
+}
+.chip-all { background: var(--soft); }
+.section-head { margin-bottom: 12rpx; }
+.section-action { font-size: 25rpx; display: flex; align-items: center; white-space: nowrap; }

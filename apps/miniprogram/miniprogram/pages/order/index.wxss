@@ -1,0 +1,19 @@
+.placed-panel { padding: 26rpx; margin-bottom: 20rpx; border-radius: 23rpx; background: var(--ink); color: white; }
+.placed-title { display: block; font-size: 44rpx; font-weight: 700; }
+.placed-copy { display: block; color: #e9f0e5; margin-top: 8rpx; font-size: 25rpx; }
+.order-number { margin-top: 10rpx; overflow-wrap: anywhere; }
+.order-lines { padding-top: 7rpx; }
+.order-name { overflow-wrap: anywhere; }
+.cost-lines { border-top: 1px solid var(--line); padding-top: 16rpx; margin-top: 3rpx; }
+.cost-lines .row + .row { margin-top: 10rpx; }
+.amount-total { border-top: 1px solid var(--line); padding-top: 15rpx; }
+.amount-total .money { font-size: 37rpx; }
+.address-block { margin: 12rpx 0 20rpx; }
+.tracking { border-top: 1px solid var(--line); padding-top: 16rpx; }
+.parcel + .parcel { margin-top: 15rpx; border-top: 1px solid var(--line); padding-top: 15rpx; }
+button.parcel-copy { --layout-control-width: 170rpx; flex: 0 0 auto; padding-inline: 9rpx; white-space: nowrap; }
+button.order-list-link { --layout-control-width: 100%; }
+.parcel-meta, .address-contact { display: flex; flex-wrap: wrap; gap: 2rpx 12rpx; align-items: baseline; }
+.order-status { flex-wrap: wrap; }
+.order-status .muted, .parcel-meta .muted { white-space: nowrap; }
+.parcel-number { display: block; color: var(--muted); margin-top: 3rpx; overflow-wrap: anywhere; }

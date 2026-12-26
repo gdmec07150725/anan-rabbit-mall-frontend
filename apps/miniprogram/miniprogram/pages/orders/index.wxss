@@ -1,0 +1,27 @@
+.order-list { display: flex; flex-direction: column; gap: 16rpx; }
+navigator.order-card {
+  box-sizing: border-box;
+  display: block;
+  width: 100%;
+  min-width: 0;
+  border-radius: 22rpx;
+  color: var(--ink);
+  text-align: left;
+}
+navigator.order-card-pressed { background: #f2f5eb; }
+.order-card-top { display: flex; align-items: center; justify-content: space-between; gap: 16rpx; }
+.order-card-top .pill { flex: 0 0 auto; white-space: nowrap; }
+.order-card-number {
+  display: block;
+  margin-top: 3rpx;
+  color: var(--muted);
+  font-size: 25rpx;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+.order-preview { margin: 20rpx 0; font-size: 30rpx; overflow-wrap: anywhere; }
+.order-card-bottom { display: flex; flex-wrap: wrap; align-items: center; gap: 10rpx 18rpx; border-top: 1px solid var(--line); padding-top: 16rpx; }
+.order-card-meta { display: flex; flex-wrap: wrap; gap: 4rpx 15rpx; }
+.order-card-meta > text { white-space: nowrap; }
+.order-card-total { margin-left: auto; display: flex; flex: 0 0 auto; align-items: center; font-size: 31rpx; }
+.cancelled { background: #f3efec; color: var(--muted); }

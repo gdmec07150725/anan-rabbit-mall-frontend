@@ -1,0 +1,41 @@
+<view class="catalog-page">
+  <view class="catalog-header">
+    <text class="headline">商品分类</text>
+  </view>
+
+  <view class="catalog-body">
+    <scroll-view
+      scroll-y enhanced="{{true}}" show-scrollbar="{{false}}" bounces="{{false}}" scroll-into-view="{{categoryTarget}}"
+      class="catalog-filters" aria-label="商品分类筛选"
+    >
+      <view class="catalog-options">
+        <button
+          wx:for="{{filters}}" wx:key="id" id="catalog-category-{{item.id}}"
+          class="layout-control catalog-filter {{selected === item.id ? 'catalog-filter-active' : ''}}"
+          aria-pressed="{{selected === item.id}}" data-id="{{item.id}}" bindtap="selectCategory"
+        >{{item.name}}</button>
+        <button wx:if="{{categoryError}}" class="layout-control catalog-filter-retry" bindtap="loadCategories">重试分类</button>
+      </view>
+    </scroll-view>
+
+    <scroll-view scroll-y enhanced="{{true}}" show-scrollbar="{{false}}" class="catalog-results"
+      scroll-into-view="{{resultTarget}}" refresher-enabled="{{true}}" refresher-triggered="{{refreshing}}"
+      bindrefresherrefresh="pullToRefresh">
+      <view class="catalog-result-body">
+        <view id="catalog-start" class="catalog-result-header">
+          <text class="catalog-result-title">{{selectedName}}</text>
+          <text wx:if="{{!loading && !error}}" class="catalog-count">{{products.length}} 件商品</text>
+        </view>
+        <view wx:if="{{loading && !products.length}}" class="state catalog-state" role="status">正在加载商品…</view>
+        <view wx:elif="{{error}}" class="state catalog-state" role="status">
+          <text>{{error}}</text><button class="layout-control btn-outline btn-small" bindtap="refresh">重试</button>
+        </view>
+        <view wx:elif="{{!products.length}}" class="state catalog-state">
+          <text>{{selected ? '这个分类暂时没有商品' : '商品正在准备中'}}</text>
+          <button wx:if="{{selected}}" class="layout-control btn-outline btn-small" data-id="{{0}}" bindtap="selectCategory">查看全部商品</button>
+        </view>
+        <product-grid wx:else products="{{products}}" layout="catalog" />
+      </view>
+    </scroll-view>
+  </view>
+</view>

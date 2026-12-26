@@ -1,0 +1,19 @@
+.coupon-section + .coupon-section { margin-top: 31rpx; }
+.coupon-section .section-title { margin-bottom: 14rpx; }
+.coupon-ticket {
+  background: white;
+  border: 1px solid var(--line);
+  border-left: 7rpx solid var(--grass);
+  border-radius: 18rpx;
+  padding: 20rpx 17rpx;
+  gap: 14rpx;
+}
+.coupon-ticket + .coupon-ticket { margin-top: 12rpx; }
+.coupon-ticket.inactive { border-left-color: var(--line); }
+.coupon-ticket.inactive .ticket-value { color: var(--muted); }
+.ticket-value { min-width: 106rpx; text-align: center; white-space: nowrap; color: var(--berry); font-size: 33rpx; font-weight: 680; }
+.ticket-body { border-left: 1px dashed var(--line); padding-left: 15rpx; }
+.ticket-name { display: block; font-size: 27rpx; font-weight: 670; overflow-wrap: anywhere; }
+.ticket-date { color: var(--muted); font-size: 21rpx; padding-top: 5rpx; }
+.ticket-status { white-space: nowrap; }
+.coupon-ticket button { flex-shrink: 0; }

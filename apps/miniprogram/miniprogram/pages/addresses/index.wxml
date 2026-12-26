@@ -1,0 +1,19 @@
+<view class="page {{signedIn ? 'sticky-page' : ''}}">
+  <view wx:if="{{!signedIn}}" class="state"><text>登录后可管理收货地址</text><button class="btn btn-small" bindtap="login">登录</button></view>
+  <view wx:elif="{{loading && !addresses.length}}" class="state" role="status">正在加载地址…</view>
+  <view wx:elif="{{error}}" class="state" role="status"><text class="statement">{{error}}</text><button class="btn-outline btn-small" bindtap="refresh">重试</button></view>
+  <view wx:elif="{{!addresses.length}}" class="state"><text>还没有收货地址</text></view>
+  <view wx:for="{{addresses}}" wx:key="id" class="panel address-card">
+    <view class="row address-header">
+      <view class="grow"><text class="strong address-name">{{item.name}}</text><text class="muted small">{{item.phone}}</text></view>
+      <text class="pill" wx:if="{{item.isDefault}}">默认</text>
+    </view>
+    <view class="address-full">{{item.fullAddress}}</view>
+    <view class="address-actions">
+      <button class="layout-control text-btn berry" bindtap="remove" data-id="{{item.id}}" disabled="{{!!deleting}}">删除</button>
+      <button class="layout-control text-btn" bindtap="edit" data-id="{{item.id}}">编辑</button>
+      <button wx:if="{{selection}}" class="layout-control btn btn-small" bindtap="choose" data-id="{{item.id}}">用此地址</button>
+    </view>
+  </view>
+</view>
+<view wx:if="{{signedIn}}" class="footer"><button class="btn btn-block" bindtap="add">添加新地址</button></view>

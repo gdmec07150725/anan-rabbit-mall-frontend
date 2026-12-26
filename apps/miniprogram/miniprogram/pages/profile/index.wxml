@@ -1,0 +1,20 @@
+<view class="page">
+  <view class="account-card">
+    <image class="account-mark" src="/assets/rabbit-mark.png" mode="aspectFit" />
+    <view class="grow">
+      <view class="account-name">{{customer ? customer.name : '欢迎来逛逛'}}</view>
+      <view wx:if="{{customer && maskedPhone}}" class="account-phone">{{maskedPhone}}</view>
+      <view wx:elif="{{customer}}" class="account-phone">待绑定手机号</view>
+    </view>
+    <button wx:if="{{!customer}}" class="layout-control btn-grass btn-small" bindtap="login">登录</button>
+    <button wx:elif="{{!maskedPhone}}" class="layout-control btn-grass btn-small" bindtap="bindPhone">绑定</button>
+  </view>
+  <view wx:if="{{error}}" class="row gap small berry"><text>{{error}}</text><button class="layout-control text-btn" bindtap="refresh">重试</button></view>
+  <view class="list-panel account-links">
+    <button class="layout-control account-link" data-page="orders" bindtap="openPage"><text class="strong">我的订单</text><text class="arrow"></text></button>
+    <button class="layout-control account-link" data-page="coupons" bindtap="openPage"><text class="strong">我的优惠券</text><text class="arrow"></text></button>
+    <button class="layout-control account-link" data-page="addresses" bindtap="openPage"><text class="strong">收货地址</text><text class="arrow"></text></button>
+  </view>
+  <button wx:if="{{customer}}" class="layout-control text-btn berry logout" bindtap="logout">退出登录</button>
+</view>
+<coupon-offer id="personal-offer" />

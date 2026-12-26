@@ -1,0 +1,44 @@
+<view class="page cart-page {{lines.length ? 'sticky-page' : ''}}">
+  <text class="headline">购物车</text>
+  <view wx:if="{{!lines.length}}" class="state empty-cart">
+    <image src="/assets/rabbit-mark.png" mode="aspectFit" class="empty-mark" />
+    <text>购物车里还没有商品</text>
+    <button class="layout-control btn btn-small" bindtap="browse">逛逛店铺</button>
+  </view>
+  <view wx:if="{{lines.length && loading}}" class="row small cart-message" role="status">正在更新商品…</view>
+  <view wx:if="{{error && lines.length}}" class="row small cart-message berry"><text>{{error}}</text><button class="layout-control text-btn" bindtap="refresh">重试</button></view>
+  <view class="cart-lines" wx:if="{{lines.length}}">
+    <view class="cart-line" wx:for="{{lines}}" wx:key="skuId">
+      <button class="layout-control check-control" aria-label="{{item.selected ? '取消选择' : '选择商品'}}" bindtap="toggleLine" data-id="{{item.skuId}}" disabled="{{!item.available || loading || error}}">
+        <text class="check-dot {{item.selected ? 'marked' : ''}}">{{item.selected ? '✓' : ''}}</text>
+      </button>
+      <button class="layout-control cart-picture" bindtap="viewProduct" data-id="{{item.productId}}" aria-label="查看商品详情">
+        <image wx:if="{{item.image}}" class="cart-image" src="{{item.image}}" mode="aspectFill" binderror="imageFailed" data-id="{{item.skuId}}" />
+        <image wx:else class="cart-placeholder" src="/assets/rabbit-mark.png" mode="aspectFit" />
+      </button>
+      <view class="cart-summary">
+        <button class="layout-control line-name" bindtap="viewProduct" data-id="{{item.productId}}">{{item.productName}}</button>
+        <view class="small muted sku-name">{{item.skuName}}</view>
+        <text wx:if="{{item.available}}" class="money berry">¥{{item.price}}</text>
+        <view wx:elif="{{!loading && !error}}" class="small berry">暂不可购买</view>
+      </view>
+      <view class="cart-actions">
+        <button class="layout-control cart-remove" bindtap="remove" data-id="{{item.skuId}}" aria-label="移除 {{item.productName}}" hover-class="cart-remove-pressed">
+          <text class="cart-remove-icon" aria-hidden="true">×</text>
+        </button>
+        <view class="cart-stepper" wx:if="{{item.available}}">
+          <button class="layout-control" bindtap="changeQuantity" data-id="{{item.skuId}}" data-amount="{{-1}}" disabled="{{item.quantity === 1}}" aria-label="减少数量">−</button>
+          <text>{{item.quantity}}</text>
+          <button class="layout-control" bindtap="changeQuantity" data-id="{{item.skuId}}" data-amount="{{1}}" disabled="{{item.quantity === maximumQuantity}}" aria-label="增加数量">＋</button>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>
+<view wx:if="{{lines.length}}" class="footer cart-footer">
+  <button class="layout-control select-all" bindtap="toggleAll" disabled="{{!availableCount || loading || error}}">
+    <text class="check-dot {{allSelected ? 'marked' : ''}}">{{allSelected ? '✓' : ''}}</text><text>全选</text>
+  </button>
+  <view class="cart-total"><text class="small muted">商品小计</text><text class="money">¥{{subtotal}}</text></view>
+  <button class="layout-control btn checkout-button" bindtap="checkout" disabled="{{!count || loading || error}}">去结算{{count ? ' (' + count + ')' : ''}}</button>
+</view>

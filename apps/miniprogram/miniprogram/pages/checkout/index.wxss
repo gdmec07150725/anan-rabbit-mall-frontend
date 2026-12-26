@@ -1,0 +1,47 @@
+.bind-panel {
+  padding: 16rpx 20rpx;
+  margin-bottom: 16rpx;
+  background: var(--soft);
+  font-size: 25rpx;
+}
+button.address-choice {
+  --layout-control-width: 100%;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 14rpx;
+  text-align: left;
+}
+.address-content { min-width: 0; }
+.address-info > text { overflow-wrap: anywhere; }
+.address-info .muted { white-space: nowrap; }
+.address-info { display: flex; flex-wrap: wrap; gap: 12rpx; margin-top: 13rpx; }
+.address-summary { margin-top: 8rpx; overflow-wrap: anywhere; }
+.coupon-choice { box-sizing: border-box; display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; }
+.coupon-choice > text { white-space: nowrap; }
+.coupon-selection { display: flex; align-items: center; justify-content: flex-end; min-width: 0; text-align: right; }
+.coupon-selection > text:first-child { min-width: 0; overflow-wrap: anywhere; }
+button.available-coupon {
+  --layout-control-width: 100%;
+  display: block;
+  min-height: 65rpx;
+  padding: 7rpx 26rpx 14rpx;
+  border: 0;
+  color: var(--ink);
+  font-size: 25rpx;
+  text-align: left;
+}
+.coupon-error { padding: 0 26rpx 18rpx; }
+.quote-lines { padding-top: 7rpx; }
+.order-product { overflow-wrap: anywhere; }
+.cost-lines { border-top: 1px solid var(--line); padding-top: 16rpx; margin-top: 3rpx; }
+.cost-lines .row + .row { margin-top: 10rpx; }
+.order-footer {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 18rpx;
+}
+.checkout-amount { min-width: 0; display: flex; flex-direction: column; }
+.checkout-amount .money { font-size: 42rpx; line-height: 1.13; white-space: normal; overflow-wrap: anywhere; }
+button.submit-order { --layout-control-width: 280rpx; padding-inline: 20rpx; white-space: nowrap; }

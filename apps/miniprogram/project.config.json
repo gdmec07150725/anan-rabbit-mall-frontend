@@ -1,0 +1,12 @@
+{
+  "appid": "touristappid",
+  "projectname": "anan-rabbit-mall",
+  "compileType": "miniprogram",
+  "miniprogramRoot": "miniprogram/",
+  "setting": {
+    "es6": true,
+    "useCompilerPlugins": [
+      "typescript"
+    ]
+  }
+}

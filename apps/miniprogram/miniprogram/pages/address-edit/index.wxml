@@ -1,0 +1,31 @@
+<view class="page sticky-page">
+  <view wx:if="{{!signedIn}}" class="state"><text>登录后可保存收货地址</text><button class="btn btn-small" bindtap="login">登录</button></view>
+  <view wx:elif="{{loading}}" class="state" role="status">正在加载地址…</view>
+  <view wx:elif="{{loadError}}" class="state" role="status"><text class="statement">{{loadError}}</text><button class="btn-outline btn-small" bindtap="refresh">重试</button></view>
+  <view class="panel address-fields" wx:elif="{{loaded}}">
+    <view class="field">
+      <text class="field-label">收货人</text>
+      <input value="{{name}}" maxlength="80" placeholder="请输入姓名" placeholder-class="placeholder" bindinput="nameChange" aria-label="收货人姓名" />
+    </view>
+    <view class="field">
+      <text class="field-label">联系电话</text>
+      <input value="{{phone}}" maxlength="24" placeholder="请输入联系电话" placeholder-class="placeholder" bindinput="phoneChange" aria-label="收货人联系电话" />
+    </view>
+    <view class="field">
+      <text class="field-label">所在地区</text>
+      <picker mode="region" value="{{region}}" bindchange="regionChange">
+        <view class="row picker-value"><text class="{{region.length ? '' : 'muted'}}">{{region.length ? region[0] + ' ' + region[1] + ' ' + region[2] : '选择省市区'}}</text><text class="arrow"></text></view>
+      </picker>
+    </view>
+    <view class="field">
+      <text class="field-label">详细地址</text>
+      <textarea value="{{detail}}" maxlength="240" placeholder="街道、门牌号、楼栋和单元" placeholder-class="placeholder" bindinput="detailChange" aria-label="详细地址" />
+    </view>
+    <view class="field row default-row">
+      <text class="strong">设为默认收货地址</text>
+      <switch checked="{{isDefault}}" color="#24382f" bindchange="defaultChange" />
+    </view>
+  </view>
+  <view wx:if="{{error}}" class="error-note gap" role="status">{{error}}</view>
+</view>
+<view wx:if="{{signedIn && loaded}}" class="footer"><button class="btn btn-block" bindtap="save" loading="{{saving}}" disabled="{{saving}}">保存地址</button></view>

@@ -1,0 +1,28 @@
+<view class="page login-page">
+  <view class="login-intro">
+    <image src="/assets/rabbit-mark.png" class="login-mark" mode="aspectFit" />
+    <text class="headline">{{step === 'login' ? '登录店铺' : step === 'nickname' ? '使用微信昵称' : '绑定手机号'}}</text>
+    <text class="muted" wx:if="{{step === 'login'}}">登录后可查看订单、优惠券和收货地址。</text>
+    <text class="muted" wx:elif="{{step === 'nickname'}}">点下方输入框，然后在键盘上方选择「使用微信昵称」。</text>
+    <text class="muted" wx:else>店主可在确认订单时联系你。</text>
+  </view>
+  <view wx:if="{{error}}" class="error-note login-error" role="status">{{error}}</view>
+  <view class="login-actions">
+    <block wx:if="{{step === 'login'}}">
+      <button class="btn btn-block" bindtap="login" loading="{{pending}}" disabled="{{pending}}">微信登录</button>
+      <button wx:if="{{demo}}" class="btn-outline btn-block" bindtap="login" data-demo="{{true}}" disabled="{{pending}}">本地演示登录</button>
+    </block>
+    <form wx:elif="{{step === 'nickname'}}" class="nickname-form" bindsubmit="saveNickname">
+      <view class="nickname-field">
+        <input class="nickname-input" type="nickname" name="nickname" aria-label="选择微信昵称" maxlength="80"
+          placeholder="点这里选择微信昵称" placeholder-class="placeholder" disabled="{{pending}}" />
+      </view>
+      <button class="layout-control btn" form-type="submit" loading="{{pending}}" disabled="{{pending}}">保存并继续</button>
+      <button class="layout-control text-btn nickname-skip" bindtap="skipNickname" disabled="{{pending}}">跳过</button>
+    </form>
+    <block wx:else>
+      <button class="btn btn-block" open-type="getPhoneNumber" bindgetphonenumber="bindWechatPhone" loading="{{pending}}" disabled="{{pending}}">授权微信手机号</button>
+      <button wx:if="{{demo}}" class="btn-outline btn-block" bindtap="bindDemo" disabled="{{pending}}">绑定演示手机号</button>
+    </block>
+  </view>
+</view>

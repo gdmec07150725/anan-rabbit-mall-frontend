@@ -1,0 +1,28 @@
+.account-card {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+  background: var(--ink);
+  color: white;
+  min-height: 198rpx;
+  border-radius: 27rpx;
+  padding: 26rpx;
+}
+.account-mark { width: 99rpx; height: 99rpx; flex-shrink: 0; }
+.account-name { font-weight: 700; font-size: 35rpx; line-height: 1.22; overflow-wrap: anywhere; }
+.account-phone { margin-top: 10rpx; color: #e5eddf; font-size: 25rpx; }
+.account-card button { flex-shrink: 0; }
+.account-links { margin: 24rpx 0 25rpx; }
+button.account-link {
+  --layout-control-width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 104rpx;
+  gap: 20rpx;
+  padding: 18rpx 26rpx;
+  text-align: left;
+}
+.account-link + .account-link { border-top: 1px solid var(--line); }
+.account-link .arrow { color: var(--muted); }
+button.logout { --layout-control-width: 100%; min-height: 78rpx; }

@@ -1,0 +1,31 @@
+<template name="coupon-body">
+  <view class="ticket-value"><text class="money-symbol">¥</text>{{coupon.value}}</view>
+  <view class="ticket-body grow">
+    <text class="ticket-name">{{coupon.name}}</text>
+    <view class="muted small">{{coupon.threshold}}</view>
+    <view class="ticket-date">{{coupon.validity}}</view>
+  </view>
+</template>
+
+<view class="page">
+  <view wx:if="{{!signedIn}}" class="state"><text>登录后可领取和查看优惠券</text><button class="btn btn-small" bindtap="login">登录</button></view>
+  <view wx:elif="{{loading && !available.length && !claimed.length}}" class="state" role="status">正在加载优惠券…</view>
+  <view wx:elif="{{error}}" class="state" role="status"><text class="statement">{{error}}</text><button class="btn-outline btn-small" bindtap="refresh">重试</button></view>
+  <block wx:else>
+    <view class="coupon-section" wx:if="{{available.length}}">
+      <text class="section-title">可领取</text>
+      <view class="coupon-ticket row" wx:for="{{available}}" wx:key="id">
+        <template is="coupon-body" data="{{coupon: item}}" />
+        <button class="btn btn-small" data-id="{{item.id}}" bindtap="claim" loading="{{pending === item.id}}" disabled="{{!!pending}}">领取</button>
+      </view>
+    </view>
+    <view class="coupon-section">
+      <text wx:if="{{available.length || claimed.length}}" class="section-title">已领取</text>
+      <view wx:if="{{!claimed.length}}" class="state">还没有领取优惠券</view>
+      <view class="coupon-ticket row {{item.status === 'available' ? '' : 'inactive'}}" wx:for="{{claimed}}" wx:key="id">
+        <template is="coupon-body" data="{{coupon: item}}" />
+        <text class="pill ticket-status">{{item.statusLabel}}</text>
+      </view>
+    </view>
+  </block>
+</view>

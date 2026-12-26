@@ -1,0 +1,25 @@
+<view wx:if="{{offers.length}}" class="coupon-scrim">
+  <view class="coupon-backdrop" bindtap="dismiss" catchtouchmove="stopScroll" />
+  <view class="coupon-sheet">
+    <view class="row offer-heading">
+      <text class="section-title">可领取的优惠券</text>
+      <button class="layout-control offer-close" bindtap="dismiss" aria-label="关闭优惠券弹窗" disabled="{{!!pending}}">×</button>
+    </view>
+    <scroll-view class="coupon-scroll" scroll-y>
+      <view class="offer" wx:for="{{offers}}" wx:key="id">
+        <view class="offer-info">
+          <view class="offer-name">{{item.name}}</view>
+          <view class="offer-summary">
+            <text class="offer-value"><text class="money-symbol">¥</text>{{item.value}}</text>
+            <text class="offer-threshold">{{item.threshold}}</text>
+          </view>
+          <view class="offer-valid">{{item.validity}}</view>
+        </view>
+        <button class="layout-control btn btn-small offer-claim" data-id="{{item.id}}" bindtap="claim"
+          aria-label="{{pending === item.id ? '领取中' : '领取优惠券'}}"
+          loading="{{pending === item.id}}" disabled="{{!!pending}}">{{pending === item.id ? '' : '领取'}}</button>
+      </view>
+    </scroll-view>
+    <button class="layout-control offer-later text-btn" bindtap="dismiss" disabled="{{!!pending}}">稍后在「我的优惠券」领取</button>
+  </view>
+</view>

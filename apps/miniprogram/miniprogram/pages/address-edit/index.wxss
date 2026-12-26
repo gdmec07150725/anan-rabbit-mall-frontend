@@ -1,0 +1,3 @@
+.address-fields { padding: 2rpx 27rpx; }
+.picker-value { min-height: 70rpx; height: 100%; }
+.default-row { min-height: 94rpx; padding-top: 15rpx; padding-bottom: 18rpx; }

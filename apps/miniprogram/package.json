@@ -1,0 +1,10 @@
+{
+  "name": "@anan/miniprogram",
+  "private": true,
+  "scripts": {
+    "build": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "miniprogram-api-typings": "^5"
+  }
+}

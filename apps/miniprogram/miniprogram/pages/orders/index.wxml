@@ -1,0 +1,24 @@
+<view class="page">
+  <view wx:if="{{!signedIn}}" class="state"><text>登录后可查看订单</text><button class="layout-control btn btn-small" bindtap="login">登录</button></view>
+  <view wx:elif="{{loading && !orders.length}}" class="state" role="status">正在加载订单…</view>
+  <view wx:elif="{{error}}" class="state" role="status"><text class="statement">{{error}}</text><button class="layout-control btn-outline btn-small" bindtap="refresh">重试</button></view>
+  <view wx:elif="{{!orders.length}}" class="state"><text>你还没有订单</text><button class="layout-control btn btn-small" bindtap="browse">浏览商品</button></view>
+  <view wx:else class="order-list">
+    <navigator wx:for="{{orders}}" wx:key="id" class="panel order-card" url="/pages/order/index?id={{item.id}}" hover-class="order-card-pressed">
+      <view class="order-card-top">
+        <text class="small muted">订单号</text>
+        <text class="pill {{item.status === 'cancelled' ? 'cancelled' : ''}}">{{item.statusLabel}}</text>
+      </view>
+      <text class="order-card-number">{{item.orderNumber}}</text>
+      <view class="order-preview">
+        <text class="strong">{{item.summary}}</text><text class="muted small" wx:if="{{item.extra}}"> {{item.extra}}</text>
+      </view>
+      <view class="order-card-bottom">
+        <view class="order-card-meta small muted">
+          <text>{{item.date}}</text><text>共 {{item.itemCount}} 件</text>
+        </view>
+        <view class="order-card-total"><text class="money">¥{{item.total}}</text><text class="arrow"></text></view>
+      </view>
+    </navigator>
+  </view>
+</view>

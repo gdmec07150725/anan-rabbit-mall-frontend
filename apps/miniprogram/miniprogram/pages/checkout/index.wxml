@@ -1,0 +1,62 @@
+<view class="page sticky-page">
+  <view wx:if="{{empty}}" class="state"><text>请选择要结算的商品</text><button class="layout-control btn btn-small" bindtap="goBack">返回选购</button></view>
+  <view wx:elif="{{!signedIn}}" class="state"><text>请先登录并绑定手机号</text><button class="layout-control btn btn-small" bindtap="login">登录并绑定</button></view>
+  <view wx:elif="{{loading}}" class="state" role="status">正在准备结算…</view>
+  <view wx:elif="{{loadError}}" class="state" role="status"><text class="statement">{{loadError}}</text><button class="layout-control btn-outline btn-small" bindtap="refresh">重试</button></view>
+  <block wx:else>
+    <view wx:if="{{!boundPhone}}" class="panel row bind-panel">
+      <text class="grow">付款前请绑定手机号</text><button class="layout-control btn btn-small" bindtap="login">绑定</button>
+    </view>
+    <button class="layout-control panel address-choice" bindtap="selectAddress" disabled="{{submitting}}">
+      <view class="address-content">
+        <view class="section-title">收货地址</view>
+        <block wx:if="{{address}}">
+          <view class="address-info"><text class="strong">{{address.name}}</text><text class="muted">{{address.phone}}</text></view>
+          <view class="small address-summary">{{fullAddress}}</view>
+        </block>
+        <view wx:else class="small muted address-summary">添加或选择一个收货地址</view>
+      </view>
+      <text class="arrow"></text>
+    </button>
+
+    <view class="list-panel gap">
+      <picker mode="selector" range="{{coupons}}" range-key="label" value="{{couponIndex}}" bindchange="selectCoupon" disabled="{{!address || submitting || quoting || coupons.length < 2}}">
+        <view class="list-row row coupon-choice">
+          <text class="strong">优惠券</text>
+          <view class="coupon-selection"><text class="small muted">{{couponLabel}}</text><text class="arrow" wx:if="{{coupons.length > 1}}"></text></view>
+        </view>
+      </picker>
+      <button class="layout-control text-btn available-coupon" bindtap="openCoupons" disabled="{{submitting}}">查看我的优惠券</button>
+      <view wx:if="{{couponError}}" class="small berry coupon-error">{{couponError}}</view>
+    </view>
+
+    <view wx:if="{{quoting}}" class="state" role="status">正在计算订单金额…</view>
+    <view wx:if="{{quoteError}}" class="state" role="status"><text class="statement">{{quoteError}}</text><button class="layout-control btn-outline btn-small" bindtap="getQuote">重新计算</button></view>
+    <view wx:if="{{quote}}" class="panel gap">
+      <text class="section-title">商品明细</text>
+      <view class="quote-lines">
+        <view class="line-item" wx:for="{{quote.items}}" wx:key="skuId">
+          <view class="grow">
+            <view class="strong order-product">{{item.productName}}</view>
+            <view class="small muted">{{item.skuName}} × {{item.quantity}}</view>
+          </view>
+          <text class="money">¥{{item.total}}</text>
+        </view>
+      </view>
+      <view class="cost-lines">
+        <view class="row"><text>商品小计</text><text class="money">¥{{quote.subtotal}}</text></view>
+        <view class="row"><text>运费</text><text class="money">{{quote.shippingCents ? '¥' + quote.shipping : '包邮'}}</text></view>
+        <view class="row" wx:if="{{quote.discountCents}}"><text>优惠</text><text class="money berry">−¥{{quote.discount}}</text></view>
+      </view>
+    </view>
+    <view wx:if="{{submitError}}" class="error-note gap" role="status">{{submitError}}</view>
+  </block>
+</view>
+<view wx:if="{{signedIn && !empty && !loading && !loadError}}" class="footer order-footer">
+  <view class="checkout-amount">
+    <text class="small muted">订单合计</text>
+    <text class="money" wx:if="{{quote}}">¥{{quote.total}}</text>
+    <text class="money" wx:else>—</text>
+  </view>
+  <button class="layout-control btn submit-order" bindtap="submit" loading="{{submitting}}" disabled="{{!quote || quoting || submitting || !boundPhone}}">{{quote && quote.totalCents === 0 ? '确认下单' : '微信支付'}}</button>
+</view>

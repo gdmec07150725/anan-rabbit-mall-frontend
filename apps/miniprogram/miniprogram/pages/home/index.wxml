@@ -1,0 +1,44 @@
+<view class="page home">
+  <view class="hero">
+    <swiper wx:if="{{banners.length}}" class="hero-carousel"
+      autoplay="{{banners.length > 1}}" circular="{{banners.length > 1}}" indicator-dots="{{banners.length > 1}}"
+      indicator-color="rgba(255, 255, 255, .58)" indicator-active-color="#24382F" interval="5000">
+      <swiper-item wx:for="{{banners}}" wx:key="slot">
+        <button wx:if="{{item.productId}}" class="layout-control hero-slide" bindtap="openBanner" data-id="{{item.productId}}"
+          aria-label="{{item.alt || '查看商品详情'}}">
+          <image class="hero-photo" src="{{item.imageUrl}}" mode="aspectFill" binderror="bannerImageFailed"
+            data-slot="{{item.slot}}" data-url="{{item.imageUrl}}" />
+        </button>
+        <image wx:else class="hero-photo" src="{{item.imageUrl}}" mode="aspectFill" aria-label="{{item.alt}}"
+          binderror="bannerImageFailed" data-slot="{{item.slot}}" data-url="{{item.imageUrl}}" />
+      </swiper-item>
+    </swiper>
+    <image wx:else class="hero-photo hero-default" src="/assets/hero.jpg" mode="aspectFill" aria-label="在干草旁休息的兔兔" />
+    <view class="hero-caption" wx:if="{{promotion.enabled && (promotion.title || promotionSubtitle || promotion.buttonLabel)}}">
+      <text class="hero-title" wx:if="{{promotion.title}}">{{promotion.title}}</text>
+      <view class="hero-action" wx:if="{{promotionSubtitle || promotion.buttonLabel}}">
+        <text class="hero-shipping" wx:if="{{promotionSubtitle}}">{{promotionSubtitle}}</text>
+        <button wx:if="{{promotion.buttonLabel}}" class="layout-control btn-grass hero-button" bindtap="openPromotion">{{promotion.buttonLabel}}</button>
+      </view>
+    </view>
+  </view>
+
+  <view class="home-categories">
+    <scroll-view scroll-x enhanced show-scrollbar="{{false}}" class="category-scroll">
+      <view class="chips">
+        <button class="layout-control chip chip-all" bindtap="browse">全部商品</button>
+        <button wx:for="{{categories}}" wx:key="id" class="layout-control chip" data-id="{{item.id}}" bindtap="browse">{{item.name}}</button>
+      </view>
+    </scroll-view>
+  </view>
+
+  <view class="section-head row">
+    <text class="section-title">店铺推荐</text>
+    <button wx:if="{{products.length}}" class="layout-control text-btn section-action" bindtap="browse">查看全部<text class="arrow"></text></button>
+  </view>
+  <view wx:if="{{loading && !products.length}}" class="state" role="status">正在加载商品…</view>
+  <view wx:elif="{{error}}" class="state" role="status"><text class="statement">{{error}}</text><button class="btn-outline btn-small" bindtap="refresh">重试</button></view>
+  <view wx:elif="{{!products.length}}" class="state">商品正在准备中</view>
+  <product-grid wx:if="{{products.length}}" products="{{products}}" />
+</view>
+<coupon-offer />

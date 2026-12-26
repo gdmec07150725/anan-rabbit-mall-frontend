@@ -1,0 +1,17 @@
+{
+  "compilerOptions": {
+    "target": "ES2019",
+    "module": "CommonJS",
+    "strict": true,
+    "skipLibCheck": true,
+    "types": [
+      "miniprogram-api-typings"
+    ],
+    "lib": [
+      "ES2019"
+    ]
+  },
+  "include": [
+    "miniprogram/**/*.ts"
+  ]
+}

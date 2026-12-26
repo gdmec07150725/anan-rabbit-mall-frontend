@@ -1,0 +1,17 @@
+.address-card { padding-bottom: 6rpx; }
+.address-card + .address-card { margin-top: 16rpx; }
+.address-header { align-items: flex-start; }
+.address-name { margin-right: 15rpx; overflow-wrap: anywhere; }
+.address-full { margin-top: 10rpx; overflow-wrap: anywhere; }
+.address-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 8rpx 18rpx;
+  border-top: 1px solid var(--line);
+  margin-top: 14rpx;
+  padding-top: 4rpx;
+}
+.address-actions .text-btn { min-height: 36px; padding: 3rpx 14rpx; font-size: 25rpx; }
+.address-actions .btn-small { min-height: 36px; }
