@@ -1,5 +1,6 @@
+import { previewImageFile } from '../../lib/preview-images';
 import { api, errorMessage, productImage } from '../../lib/api';
-import { maximumQuantity, readCart, startCheckout, writeCart } from '../../lib/cart';
+import { maximumQuantity, readCart, startCheckout, syncCartBadge, writeCart } from '../../lib/cart';
 import type { CartLine } from '../../lib/cart';
 import { yuan } from '../../lib/display';
 import type { Product } from '../../lib/models';
@@ -26,7 +27,11 @@ Page({
     maximumQuantity,
     version: 0,
   },
-  onShow() { void this.refresh(); },
+  onReady() { syncCartBadge(); },
+  onShow() {
+    syncCartBadge();
+    void this.refresh();
+  },
   onPullDownRefresh() { toggleRefresh(() => this.refresh()); },
   async refresh() {
     const version = this.data.version + 1;
@@ -92,17 +97,23 @@ Page({
       quantity: Math.min(maximumQuantity, Math.max(1, line.quantity + Number(amount))),
     } : line);
     writeCart(lines);
+    syncCartBadge(lines);
     this.renderCart();
   },
   remove(event: WechatMiniprogram.TouchEvent) {
     const id = Number(event.currentTarget.dataset.id);
-    writeCart(readCart().filter((line) => line.skuId !== id));
+    const lines = readCart().filter((line) => line.skuId !== id);
+    writeCart(lines);
+    syncCartBadge(lines);
     this.setData({ excluded: this.data.excluded.filter((entry) => entry !== id) });
     this.renderCart();
   },
-  imageFailed(event: WechatMiniprogram.CustomEvent) {
-    const index = this.data.lines.findIndex((line) => line.skuId === Number(event.currentTarget.dataset.id));
-    if (index >= 0) this.setData({ ['lines[' + index + '].image']: '' });
+  async imageFailed(event: WechatMiniprogram.CustomEvent) {
+    const { id, url } = event.currentTarget.dataset;
+    const file = await previewImageFile(url);
+    const rows = this.data.lines;
+    const index = rows.findIndex(row => row.skuId === Number(id) && row.image === url);
+    if (index >= 0) this.setData({ ['lines[' + index + '].image']: file === url ? '' : file });
   },
   viewProduct(event: WechatMiniprogram.TouchEvent) {
     void wx.navigateTo({ url: '/pages/product/index?id=' + Number(event.currentTarget.dataset.id) });

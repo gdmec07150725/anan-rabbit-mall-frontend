@@ -75,7 +75,12 @@ export function api<T>(
           ? details
           : '服务暂时不可用，请稍后重试。'));
       },
-      fail() {
+      fail(error) {
+        if (origin.startsWith('http://') && wx.getAccountInfoSync().miniProgram.envVersion === 'develop') {
+          const reason = error.errMsg?.replace(/^request:fail\s*/, '').slice(0, 120);
+          reject(new ApiError(0, '开发版连接失败 ' + origin + (reason ? '（' + reason + '）' : '')));
+          return;
+        }
         reject(new ApiError(0, '连接失败，请检查网络后重试。'));
       },
     });

@@ -3,8 +3,8 @@
 export const configuration = {
   developmentOrigin: 'http://127.0.0.1:3100',
   // Temporary LAN endpoint for WeChat device testing, used only by develop builds on a phone.
-  deviceDebugOrigin: 'http://192.168.0.163:3111',
-  productionOrigin: '',
+  deviceDebugOrigin: '',
+  productionOrigin: 'https://ananrabbit.top',
   enableLocalDemo: true,
 };
 

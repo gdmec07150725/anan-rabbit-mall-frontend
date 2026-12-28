@@ -9,7 +9,7 @@
     </view>
     <view class="field">
       <text class="field-label">联系电话</text>
-      <input value="{{phone}}" maxlength="24" placeholder="请输入联系电话" placeholder-class="placeholder" bindinput="phoneChange" aria-label="收货人联系电话" />
+      <input type="number" value="{{phone}}" maxlength="11" placeholder="请输入11位联系电话" placeholder-class="placeholder" bindinput="phoneChange" aria-label="收货人联系电话" />
     </view>
     <view class="field">
       <text class="field-label">所在地区</text>

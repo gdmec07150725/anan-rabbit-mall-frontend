@@ -1,15 +1,16 @@
-import { App, Button, Drawer, Form, Image, Input, InputNumber, Modal, Popconfirm, Select, Space, Switch, Table, Tabs, Upload } from 'antd';
+import { App, Button, Drawer, Form, Input, InputNumber, Modal, Popconfirm, Select, Space, Switch, Table, Tabs } from 'antd';
 import type { TableColumnsType } from 'antd';
-import { EditOutlined, MinusCircleOutlined, PictureOutlined, PlusOutlined, SearchOutlined, UploadOutlined } from '@ant-design/icons';
+import { EditOutlined, MinusCircleOutlined, PictureOutlined, PlusOutlined, SearchOutlined } from '@ant-design/icons';
 import { lazy, Suspense, useCallback, useState } from 'react';
-import { errorText, money, productImageTypes, uploadProductImage } from './api';
+import { errorText, money, uploadProductImage } from './api';
 import type { Api, Category, Product } from './api';
 import { EmptyState, ErrorBanner, LabelTag, Panel, tablePagination, useLoad } from './ui';
+import { ProductGallery } from './ProductGallery';
 
 const ProductDescription = lazy(() => import('./ProductDescription').then(module => ({ default: module.ProductDescription })));
 
 type CatalogTab = 'products' | 'categories';
-type ProductForm = Omit<Product, 'id' | 'frozen' | 'skus' | 'descriptionHtml' | 'description'> & {
+type ProductForm = Omit<Product, 'id' | 'frozen' | 'imageUrl' | 'imageUrls' | 'skus' | 'descriptionHtml' | 'description'> & {
   skus: { id?: number; name: string; price?: number }[];
 };
 type SaleFilter = 'on-sale' | 'unpublished' | 'frozen';
@@ -147,21 +148,20 @@ function ProductEditor({ api, value, categories, onClose, onSave }: {
   const [descriptionHtml, setDescriptionHtml] = useState(initialHtml);
   const uploading = uploadingTarget !== undefined;
   const [error, setError] = useState<string>();
-  const imageUrl = Form.useWatch('imageUrl', form);
+  const [images, setImages] = useState(() => value?.imageUrls ?? (value?.imageUrl ? [value.imageUrl] : []));
   const initial = value ? {
     ...value, skus: value.skus.map(sku => ({ id: sku.id, name: sku.name, price: sku.priceCents / 100 })),
   } : {
-    imageUrl: '', categoryId: categories[0]?.value, published: false,
+    categoryId: categories[0]?.value, published: false,
     homeOrder: 0, categoryOrder: 0, recommended: false, skus: [{ name: '' }],
   };
 
-  async function upload(file: File, target: 'cover' | 'detail') {
+  async function uploadDetail(file: File) {
     if (uploading) return;
-    setUploadingTarget(target);
+    setUploadingTarget('detail');
     setError(undefined);
     try {
       const url = await uploadProductImage(api, file);
-      if (target === 'cover') form.setFieldValue('imageUrl', url);
       message.success('图片已上传');
       return url;
     } catch (reason) {
@@ -180,7 +180,8 @@ function ProductEditor({ api, value, categories, onClose, onSave }: {
         ...values,
         name: values.name.trim(),
         descriptionHtml,
-        imageUrl: values.imageUrl?.trim() || '',
+        imageUrl: images[0] ?? '',
+        imageUrls: images,
         skus: values.skus.map(sku => ({ id: sku.id, name: sku.name.trim(), priceCents: Math.round(Number(sku.price) * 100) })),
       });
       message.success(value ? '商品已更新' : '商品已创建');
@@ -209,22 +210,11 @@ function ProductEditor({ api, value, categories, onClose, onSave }: {
           <Select options={categories} placeholder="选择分类" />
         </Form.Item>
       </div>
-      <div className="image-editor">
-        {imageUrl ? <Image width={84} height={84} src={imageUrl} alt="商品图片预览" />
-          : <span className="image-preview-placeholder"><PictureOutlined /></span>}
-        <div>
-          <Form.Item label="商品图片链接" name="imageUrl"><Input placeholder="上传图片或粘贴图片链接" /></Form.Item>
-          <Upload accept={productImageTypes} disabled={uploading || saving} showUploadList={false} beforeUpload={file => {
-            void upload(file, 'cover');
-            return Upload.LIST_IGNORE;
-          }}>
-            <Button size="small" icon={<UploadOutlined />} disabled={uploading || saving} loading={uploadingTarget === 'cover'}>上传主图</Button>
-          </Upload>
-        </div>
-      </div>
+      <ProductGallery api={api} images={images} onChange={setImages} disabled={uploading || saving}
+        onUploading={busy => setUploadingTarget(busy ? 'cover' : undefined)} />
       <Suspense fallback={<div className="page-loading" role="status">正在加载商品详情编辑器…</div>}>
         <ProductDescription initialHtml={initialHtml} onChange={setDescriptionHtml} disabled={uploading || saving}
-          uploading={uploadingTarget === 'detail'} uploadImage={file => upload(file, 'detail')} />
+          uploading={uploadingTarget === 'detail'} uploadImage={uploadDetail} />
       </Suspense>
       <div className="form-section">
         <h3>规格与售价</h3>

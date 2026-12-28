@@ -1,3 +1,4 @@
+import { syncCartBadge } from '../../lib/cart';
 import { api, errorMessage } from '../../lib/api';
 import { productCard } from '../../lib/display';
 import type { Category, Product } from '../../lib/models';
@@ -19,7 +20,9 @@ Page({
     categoryError: '',
     loadVersion: 0,
   },
+  onReady() { syncCartBadge(); },
   onShow() {
+    syncCartBadge();
     const category = takeCategory();
     if (category !== null) {
       if (category !== this.data.selected) this.setSelection(category);

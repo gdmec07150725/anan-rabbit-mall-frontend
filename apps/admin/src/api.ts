@@ -1,3 +1,5 @@
+import { ImageUploadError, prepareImage } from './imageUpload';
+
 export const productImageTypes = 'image/jpeg,image/png,image/webp';
 
 export type Category = { id: number; name: string; sortOrder: number };
@@ -9,6 +11,7 @@ export type Product = {
   description: string;
   descriptionHtml?: string;
   imageUrl: string;
+  imageUrls?: string[];
   categoryId: number;
   published: boolean;
   frozen: boolean;
@@ -172,11 +175,20 @@ export function createApi(onUnauthorized?: () => void) {
 export type Api = ReturnType<typeof createApi>;
 
 export async function uploadProductImage(api: Api, file: File) {
-  if (file.size > 5 * 1024 * 1024) throw new Error('单张图片不得超过 5 MB');
   const data = new FormData();
-  data.set('image', file);
-  const { url } = await api.write<{ url: string }>('/admin/images', 'POST', data);
-  return url;
+  data.set('image', await prepareImage(file));
+  try {
+    const result = await api.write<{ url: string }>('/admin/images', 'POST', data);
+    if (!result?.url) throw new ImageUploadError('上传服务未返回图片地址，请重试。');
+    return result.url;
+  } catch (error) {
+    if (error instanceof ApiError && error.status === 413) {
+      throw new ImageUploadError('图片超过上传服务的大小限制，请缩小后重试。');
+    }
+    if (error instanceof SyntaxError) throw new ImageUploadError('上传服务返回异常，请稍后重试。');
+    if (error instanceof TypeError) throw new ImageUploadError('图片传输中断，请检查网络后重新上传。');
+    throw error;
+  }
 }
 
 const moneyFormat = new Intl.NumberFormat('zh-CN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
@@ -233,5 +245,5 @@ export function chartDays(days: DayStats[], range: DateRange) {
 }
 
 export function errorText(error: unknown) {
-  return error instanceof ApiError ? error.message : '无法连接到业务服务，请检查连接后重试。';
+  return error instanceof ApiError || error instanceof ImageUploadError ? error.message : '无法连接到业务服务，请检查连接后重试。';
 }

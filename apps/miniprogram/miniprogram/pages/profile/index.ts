@@ -1,3 +1,4 @@
+import { syncCartBadge } from '../../lib/cart';
 import { api, clearSession, errorMessage, session, updateCustomer } from '../../lib/api';
 import type { Customer } from '../../lib/models';
 import { openLogin, toggleRefresh } from '../../lib/navigation';
@@ -8,7 +9,11 @@ Page({
     maskedPhone: '',
     error: '',
   },
-  onShow() { void this.refresh(); },
+  onReady() { syncCartBadge(); },
+  onShow() {
+    syncCartBadge();
+    void this.refresh();
+  },
   onPullDownRefresh() { toggleRefresh(() => this.refresh()); },
   useCustomer(customer: Customer | null) {
     this.setData({

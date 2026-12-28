@@ -1,7 +1,7 @@
 <view class="product-grid {{layout === 'catalog' ? 'catalog-grid' : ''}}">
   <button class="layout-control product-card" wx:for="{{products}}" wx:key="id" data-id="{{item.id}}" bindtap="openProduct">
     <view class="product-photo">
-      <image wx:if="{{item.image}}" class="product-image" src="{{item.image}}" mode="aspectFill" lazy-load binderror="unavailableImage" data-id="{{item.id}}" />
+      <image wx:if="{{item.image}}" class="product-image" src="{{item.image}}" mode="aspectFill" lazy-load binderror="unavailableImage" data-url="{{item.image}}" data-id="{{item.id}}" />
       <image wx:else class="product-placeholder" src="/assets/rabbit-mark.png" mode="aspectFit" />
       <text wx:if="{{item.unavailable}}" class="sold-out">{{item.frozen ? '已售罄' : '暂无规格'}}</text>
     </view>

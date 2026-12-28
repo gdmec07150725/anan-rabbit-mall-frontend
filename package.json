@@ -9,6 +9,7 @@
   },
   "scripts": {
     "build": "npm run build --workspaces --if-present",
+    "dev:phone": "node scripts/wechat-lan.mjs",
     "dev": "npm run dev -w @anan/admin",
     "test": "node --test apps/miniprogram/tests/*.test.cjs"
   },

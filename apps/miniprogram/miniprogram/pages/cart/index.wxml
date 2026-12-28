@@ -13,7 +13,7 @@
         <text class="check-dot {{item.selected ? 'marked' : ''}}">{{item.selected ? '✓' : ''}}</text>
       </button>
       <button class="layout-control cart-picture" bindtap="viewProduct" data-id="{{item.productId}}" aria-label="查看商品详情">
-        <image wx:if="{{item.image}}" class="cart-image" src="{{item.image}}" mode="aspectFill" binderror="imageFailed" data-id="{{item.skuId}}" />
+        <image wx:if="{{item.image}}" class="cart-image" src="{{item.image}}" mode="aspectFill" binderror="imageFailed" data-url="{{item.image}}" data-id="{{item.skuId}}" />
         <image wx:else class="cart-placeholder" src="/assets/rabbit-mark.png" mode="aspectFit" />
       </button>
       <view class="cart-summary">

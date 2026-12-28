@@ -309,19 +309,24 @@ h1, h2, h3, p { margin: 0; }
 .sku-editor-labels, .sku-editor-row { display: grid; grid-template-columns: minmax(0, 1fr) 115px 36px; gap: 8px; }
 .sku-editor-labels { margin-bottom: 8px; color: var(--subtle); font-size: 12px; }
 .sku-editor-row > .ant-form-item { margin-bottom: 9px; }
-.image-editor { display: grid; grid-template-columns: 84px minmax(0, 1fr); gap: 14px; align-items: start; }
-.image-editor .ant-image-img { border-radius: 7px; object-fit: cover; }
-.image-editor .ant-form-item { margin-bottom: 7px; }
-.image-preview-placeholder {
-  display: grid;
-  place-items: center;
-  height: 84px;
-  border: 1px dashed #cadad2;
-  border-radius: 7px;
-  color: #6a8175;
-  background: #f6f9f7;
-  font-size: 22px;
-}
+.gallery-heading { display: flex; align-items: center; gap: 8px; margin-bottom: 9px; }
+.gallery-heading > span, .gallery-note { font-size: 12px; color: var(--subtle); }
+.gallery-heading .ant-btn { margin-left: auto; padding-inline-end: 0; }
+.gallery-heading .ant-btn:enabled { color: var(--green); }
+.gallery-error { margin-top: 6px; color: #b62c33; }
+.gallery-strip { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 10px; }
+.gallery-tile { position: relative; min-width: 0; border: 1px solid var(--edge); border-radius: 9px; overflow: hidden; }
+.gallery-tile:first-child { border-color: var(--green); }
+.gallery-tile .ant-image { display: block; }
+.gallery-tile .ant-image-img { display: block; aspect-ratio: 4 / 3; object-fit: cover; }
+.gallery-position { position: absolute; top: 5px; left: 5px; color: white; background: #132c26ae; font-size: 11px; padding: 1px 6px; border-radius: 4px; pointer-events: none; }
+.gallery-tile:first-child .gallery-position { background: var(--green); }
+.gallery-actions { display: flex; justify-content: space-around; padding: 3px 0; }
+.gallery-add { min-height: 95px; display: grid; place-content: center; gap: 7px; justify-items: center; color: var(--green); background: #f6faf7; border: 1px dashed #9bb6aa; border-radius: 9px; cursor: pointer; font-size: 13px; }
+.gallery-add .anticon { font-size: 19px; }
+.gallery-add:hover:enabled { background: var(--mint); border-color: var(--green); }
+.gallery-add:disabled { cursor: default; }
+.gallery-note { margin-top: 7px; }
 .modal-form { padding-top: 11px; }
 
 .detail-summary { display: flex; justify-content: space-between; align-items: start; flex-wrap: wrap; gap: 10px; padding: 15px; border-radius: 8px; background: #edf4f0; }

@@ -1,4 +1,5 @@
-.address-card { padding-bottom: 6rpx; }
+.address-card { padding-bottom: 0; }
+.address-pressed { background: var(--soft); }
 .address-card + .address-card { margin-top: 16rpx; }
 .address-header { align-items: flex-start; }
 .address-name { margin-right: 15rpx; overflow-wrap: anywhere; }
@@ -8,10 +9,20 @@
   flex-wrap: wrap;
   justify-content: flex-end;
   align-items: center;
-  gap: 8rpx 18rpx;
+  gap: 8rpx 12rpx;
   border-top: 1px solid var(--line);
   margin-top: 14rpx;
-  padding-top: 4rpx;
+  padding: 14rpx 0;
 }
-.address-actions .text-btn { min-height: 36px; padding: 3rpx 14rpx; font-size: 25rpx; }
-.address-actions .btn-small { min-height: 36px; }
+.address-actions button.layout-control {
+  --layout-control-width: 3.5em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 36px;
+  padding: 0;
+  border: 0;
+  line-height: 1.25;
+  font-size: 26rpx;
+  white-space: nowrap;
+}

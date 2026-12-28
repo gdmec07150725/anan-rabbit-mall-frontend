@@ -5,8 +5,19 @@
 
   <block wx:if="{{product}}">
     <view class="detail-photo">
-      <image class="detail-image" wx:if="{{image}}" src="{{image}}" mode="aspectFill" binderror="imageFailed" />
+      <swiper wx:if="{{gallery.length}}" class="detail-swiper" current="{{photoIndex}}" bindchange="changePhoto"
+        circular="{{gallery.length > 1}}">
+        <swiper-item wx:for="{{gallery}}" wx:key="*this">
+          <image class="detail-image" src="{{item}}" mode="aspectFill" data-url="{{item}}"
+            aria-role="button" aria-label="放大查看第 {{index + 1}} 张商品图" bindtap="previewPhoto" binderror="imageFailed" />
+        </swiper-item>
+      </swiper>
       <image class="detail-placeholder" wx:else src="/assets/rabbit-mark.png" mode="aspectFit" />
+      <view wx:if="{{gallery.length}}" class="photo-zoom" data-url="{{gallery[photoIndex]}}" bindtap="previewPhoto"
+        aria-role="button" aria-label="查看大图">
+        <view class="zoom-lens"></view>
+        <text wx:if="{{gallery.length > 1}}">{{photoIndex + 1}} / {{gallery.length}}</text>
+      </view>
       <text class="pill detail-availability" wx:if="{{product.frozen}}">已售罄</text>
     </view>
     <view class="detail-title">
@@ -36,7 +47,7 @@
         <text class="section-title">商品详情</text>
         <button wx:if="{{detailImages.length}}" class="layout-control text-btn detail-gallery" bindtap="previewDetailImages">查看大图</button>
       </view>
-      <rich-text class="detail-rich-text" nodes="{{detailNodes}}" user-select />
+      <rich-text class="detail-rich-text" nodes="{{detailNodes}}" binditemtap="tapDetailImage" user-select />
     </view>
   </block>
 </view>

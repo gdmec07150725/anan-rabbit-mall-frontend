@@ -2,6 +2,8 @@ import { api, errorMessage, session } from '../../lib/api';
 import type { Address, AddressFields } from '../../lib/models';
 import { backToPrevious, openLogin } from '../../lib/navigation';
 
+const phoneError = '联系电话必须为11位数字。';
+
 Page({
   data: {
     id: 0,
@@ -53,7 +55,11 @@ Page({
   },
   login() { openLogin(); },
   nameChange(event: WechatMiniprogram.Input) { this.setData({ name: event.detail.value }); },
-  phoneChange(event: WechatMiniprogram.Input) { this.setData({ phone: event.detail.value }); },
+  phoneChange(event: WechatMiniprogram.Input) {
+    const phone = event.detail.value.replace(/\D/g, '').slice(0, 11);
+    this.setData({ phone, error: this.data.error === phoneError ? '' : this.data.error });
+    return phone;
+  },
   detailChange(event: WechatMiniprogram.Input) { this.setData({ detail: event.detail.value }); },
   regionChange(event: WechatMiniprogram.CustomEvent<{ value: string[] }>) { this.setData({ region: event.detail.value }); },
   defaultChange(event: WechatMiniprogram.SwitchChange) { this.setData({ isDefault: event.detail.value }); },
@@ -62,7 +68,7 @@ Page({
     const [province, city, district = ''] = this.data.region;
     const address: AddressFields = {
       name: this.data.name.trim(),
-      phone: this.data.phone.trim(),
+      phone: this.data.phone,
       province,
       city,
       district,
@@ -70,7 +76,7 @@ Page({
       isDefault: this.data.isDefault,
     };
     const error = !address.name ? '请输入收货人姓名。'
-      : !/^\+?[0-9][0-9\s-]{3,22}[0-9]$/.test(address.phone) ? '请输入有效的联系电话。'
+      : !/^\d{11}$/.test(address.phone) ? phoneError
       : !province || !city ? '请选择所在地区。'
       : !address.detail ? '请输入街道、门牌号等详细地址。' : '';
     if (error) {

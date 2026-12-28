@@ -1,3 +1,4 @@
+import { previewImageFile } from '../../lib/preview-images';
 import { ApiError, api, errorMessage, productImage, showError } from '../../lib/api';
 import { addToCart, maximumQuantity, startCheckout } from '../../lib/cart';
 import { yuan } from '../../lib/display';
@@ -14,7 +15,17 @@ const richStyles: Record<string, string> = {
   ol: 'padding-left:24px;list-style-type:decimal;',
 };
 
-function detailContent(product: ProductDetail) {
+function previewFrom(images: string[], current: string) {
+  const index = images.indexOf(current);
+  if (index < 0) return;
+  // Start the native viewer at slot zero so it never animates through earlier photos.
+  // Rotate a copy only. The product swiper keeps its original order and position.
+  const urls = images.slice(index).concat(images.slice(0, index));
+  void wx.previewImage({ current: urls[0], urls });
+}
+
+async function detailContent(product: ProductDetail) {
+  const tasks: Promise<void>[] = [];
   const images: string[] = [];
   const original: RichTextNode[] = product.descriptionNodes ?? (product.description
     ? [{type:'node',name:'p',children:[{type:'text',text:product.description}]}] : []);
@@ -25,14 +36,17 @@ function detailContent(product: ProductDetail) {
       if (node.name === 'img') {
         const url = productImage(attrs.src);
         if (!url) return [];
-        attrs.src = url;
-        if (!images.includes(url)) images.push(url);
+        const index = images.indexOf(url);
+        const slot = index >= 0 ? index : images.push(url) - 1;
+        tasks.push(previewImageFile(url).then(file => { attrs.src = file; images[slot] = file; }));
       }
       if (richStyles[node.name]) attrs.style = richStyles[node.name];
       return [{...node, attrs, ...(node.children ? {children:resolveNodes(node.children)} : {})}];
     });
   }
-  return { detailNodes: resolveNodes(original), detailImages: images };
+  const detailNodes = resolveNodes(original);
+  await Promise.all(tasks);
+  return { detailNodes, detailImages: images };
 }
 
 Page({
@@ -41,7 +55,8 @@ Page({
     product: null as ProductDetail | null,
     detailNodes: [] as RichTextNode[],
     detailImages: [] as string[],
-    image: '',
+    gallery: [] as string[],
+    photoIndex: 0,
     skus: [] as Array<Sku & { price: string }>,
     selectedId: 0,
     selectedPrice: '',
@@ -65,12 +80,20 @@ Page({
     try {
       const product = await api<ProductDetail>('/products/' + this.data.id);
       if (version !== this.data.version) return;
+      const photos = product.imageUrls?.length ? product.imageUrls : [product.imageUrl];
+      const urls = [...new Set(photos.map(productImage).filter(Boolean))];
+      const [gallery, details] = await Promise.all([
+        Promise.all(urls.map(previewImageFile)), detailContent(product),
+      ]);
+      if (version !== this.data.version) return;
       const skus = product.skus.map(sku => ({ ...sku, price: yuan(sku.priceCents) }));
       const selected = skus.find((sku) => sku.id === this.data.selectedId) || skus[0];
+      const current = this.data.gallery[this.data.photoIndex];
       this.setData({
         product,
-        image: productImage(product.imageUrl),
-        ...detailContent(product),
+        gallery,
+        photoIndex: Math.max(0, gallery.indexOf(current)),
+        ...details,
         skus,
         selectedId: selected?.id || 0,
         selectedPrice: selected?.price || '',
@@ -80,7 +103,7 @@ Page({
     } catch (error) {
       if (version !== this.data.version) return;
       if (error instanceof ApiError && error.status === 404) {
-        this.setData({ product: null, detailNodes: [], detailImages: [], skus: [], selectedId: 0, selectedPrice: '', loading: false, missing: true });
+        this.setData({ product: null, gallery: [], photoIndex: 0, detailNodes: [], detailImages: [], skus: [], selectedId: 0, selectedPrice: '', loading: false, missing: true });
       } else {
         this.setData({ error: errorMessage(error), loading: false });
       }
@@ -95,10 +118,36 @@ Page({
     const quantity = Math.min(maximumQuantity, Math.max(1, this.data.quantity + amount));
     this.setData({ quantity });
   },
-  imageFailed() { this.setData({ image: '' }); },
+  changePhoto(event: WechatMiniprogram.SwiperChange) {
+    const { current, source } = event.detail;
+    if (source !== 'touch' || current < 0 || current >= this.data.gallery.length) return;
+    this.setData({ photoIndex: current });
+  },
+  imageFailed(event: WechatMiniprogram.CustomEvent) {
+    const { gallery, photoIndex } = this.data;
+    const failed = gallery.indexOf(event.currentTarget.dataset.url);
+    if (failed < 0) return;
+    const remaining = gallery.filter((_, i) => i !== failed);
+    const next = failed < photoIndex ? photoIndex - 1 : Math.min(photoIndex, remaining.length - 1);
+    this.setData({ gallery: remaining, photoIndex: Math.max(0, next) });
+  },
+  previewPhoto(event: WechatMiniprogram.TouchEvent) {
+    const urls = this.data.gallery;
+    const current = event.currentTarget.dataset.url;
+    const photoIndex = urls.indexOf(current);
+    if (photoIndex < 0) return;
+    this.setData({ photoIndex });
+    previewFrom(urls, current);
+  },
+  tapDetailImage(event: WechatMiniprogram.CustomEvent<{ node?: { name?: string; attrs?: { src?: string } } }>) {
+    const node = event.detail.node;
+    const current = node?.attrs?.src;
+    const urls = this.data.detailImages;
+    if (node?.name === 'img' && current) previewFrom(urls, current);
+  },
   previewDetailImages() {
     const urls = this.data.detailImages;
-    if (urls.length) void wx.previewImage({ current: urls[0], urls });
+    if (urls.length) previewFrom(urls, urls[0]);
   },
   browse() { browseCategory(); },
   add() {

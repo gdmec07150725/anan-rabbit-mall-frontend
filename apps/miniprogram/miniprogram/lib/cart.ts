@@ -18,15 +18,16 @@ export function readCart(): CartLine[] {
 
 export function writeCart(lines: CartLine[]) {
   wx.setStorageSync(cartKey(), lines);
-  syncCartBadge(lines);
 }
 
+// Refresh from a visible tab, including after returning from product or checkout.
 export function syncCartBadge(lines = readCart()) {
-  if (lines.length) {
-    const quantity = lines.reduce((total, line) => total + line.quantity, 0);
-    void wx.setTabBarBadge({ index: 2, text: quantity > 99 ? '99+' : String(quantity), fail() {} });
+  const quantity = lines.reduce((total, line) => total + line.quantity, 0);
+  const fail = (error: WechatMiniprogram.GeneralCallbackResult) => console.warn('购物车角标更新失败', error.errMsg);
+  if (quantity > 0) {
+    void wx.setTabBarBadge({ index: 2, text: quantity > 99 ? '99+' : String(quantity), fail });
   } else {
-    void wx.removeTabBarBadge({ index: 2, fail() {} });
+    void wx.removeTabBarBadge({ index: 2, fail });
   }
 }
 

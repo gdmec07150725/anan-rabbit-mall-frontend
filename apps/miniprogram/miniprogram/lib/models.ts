@@ -20,6 +20,7 @@ export type RichTextNode =
   | { type: 'node'; name: string; attrs?: Record<string, string>; children?: RichTextNode[] };
 
 export interface ProductDetail extends Product {
+  imageUrls?: string[];
   descriptionNodes?: RichTextNode[];
 }
 

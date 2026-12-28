@@ -44,7 +44,7 @@ Page({
   },
   choose(event: WechatMiniprogram.TouchEvent) {
     const id = Number(event.currentTarget.dataset.id);
-    if (this.data.selection) {
+    if (this.data.selection && !this.data.deleting) {
       this.getOpenerEventChannel().emit?.('address-selected', { id });
       void wx.navigateBack();
     }

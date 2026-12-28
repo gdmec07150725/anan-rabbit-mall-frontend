@@ -1,3 +1,5 @@
+import { syncCartBadge } from '../../lib/cart';
+import { previewImageFile } from '../../lib/preview-images';
 import { api, errorMessage, productImage } from '../../lib/api';
 import { productCard, yuan } from '../../lib/display';
 import type { Category, HomeContent, HomePromotion, Product } from '../../lib/models';
@@ -24,7 +26,11 @@ Page({
     error: '',
     loadVersion: 0,
   },
-  onShow() { void this.refresh(); },
+  onReady() { syncCartBadge(); },
+  onShow() {
+    syncCartBadge();
+    void this.refresh();
+  },
   onPullDownRefresh() { toggleRefresh(() => this.refresh()); },
   async refresh() {
     const version = this.data.loadVersion + 1;
@@ -32,7 +38,7 @@ Page({
     const categoriesRequest = api<Category[]>('/categories').then((categories) => {
       if (version === this.data.loadVersion) this.setData({ categories });
     }).catch(() => {});
-    const contentRequest = api<HomeContent>('/home-content').then((content) => {
+    const contentRequest = api<HomeContent>('/home-content').then(async (content) => {
       if (version !== this.data.loadVersion) return;
       const { promotion } = content;
       const shipping = content.shippingFeeCents > 0 && content.freeShippingThresholdCents > 0
@@ -40,8 +46,10 @@ Page({
         : '商品包邮';
       const promotionSubtitle = promotion.subtitleMode === 'shipping' ? shipping
         : promotion.subtitleMode === 'custom' ? promotion.subtitle : '';
-      const banners = content.banners.map((banner, slot) => ({ ...banner, slot, imageUrl: productImage(banner.imageUrl) }))
-        .filter(banner => banner.imageUrl);
+      const banners = (await Promise.all(content.banners.map(async (banner, slot) => ({
+        ...banner, slot, imageUrl: await previewImageFile(productImage(banner.imageUrl)),
+      })))).filter(banner => banner.imageUrl);
+      if (version !== this.data.loadVersion) return;
       this.setData({ banners, promotion, promotionSubtitle });
     }).catch(() => {});
 

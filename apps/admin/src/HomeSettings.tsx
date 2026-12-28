@@ -151,7 +151,7 @@ export default function HomeSettings({ api }: { api: Api }) {
           <div className="home-settings-editor">
             <Form.List name="banners">
               {(fields, { add, move, remove }) => <Panel className="home-settings-panel" title="轮播图片"
-                detail="建议使用 3:2 图片，单张最多 5 MB。"
+                detail="建议使用 3:2 图片，大于等于 5 MB 时自动压缩。"
                 actions={<Button icon={<PlusOutlined />} disabled={busy || fields.length >= maximumBanners}
                   onClick={() => add({ ...newBanner })}>添加轮播图</Button>}>
                 {fields.length === 0

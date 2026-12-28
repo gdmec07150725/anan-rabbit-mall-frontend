@@ -1,3 +1,4 @@
+import { previewImageFile } from '../../lib/preview-images';
 Component({
   options: { styleIsolation: 'apply-shared' },
   properties: {
@@ -9,10 +10,12 @@ Component({
       const id = Number(event.currentTarget.dataset.id);
       void wx.navigateTo({ url: '/pages/product/index?id=' + id });
     },
-    unavailableImage(event: WechatMiniprogram.CustomEvent) {
-      const id = Number(event.currentTarget.dataset.id);
-      const index = (this.data.products as Array<{ id: number }>).findIndex((product) => product.id === id);
-      if (index >= 0) this.setData({ ['products[' + index + '].image']: '' });
+    async unavailableImage(event: WechatMiniprogram.CustomEvent) {
+      const { id, url } = event.currentTarget.dataset;
+      const file = await previewImageFile(url);
+      const rows = this.data.products as Array<{ id: number; image: string }>;
+      const index = rows.findIndex(row => row.id === Number(id) && row.image === url);
+      if (index >= 0) this.setData({ ['products[' + index + '].image']: file === url ? '' : file });
     },
   },
 });
